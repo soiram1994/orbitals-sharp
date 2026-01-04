@@ -1,0 +1,22 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="Mathematics\MathHelpers.fs" />
+    <Compile Include="Mathematics\AssociatedLegendre.fs" />
+    <Compile Include="Mathematics\LaguerrePolynomials.fs" />
+    <Compile Include="Domain\Units.fs" />
+    <Compile Include="Domain\QuantumNumbers.fs" />
+    <Compile Include="Domain\Orbitals.fs" />
+    <Compile Include="Domain\Atoms.fs" />
+    <Compile Include="Physics\SphericalHarmonics.fs" />
+    <Compile Include="Physics\RadialFunctions.fs" />
+    <Compile Include="Physics\WaveFunction.fs" />
+    <Compile Include="Physics\ProbabilityDensity.fs" />
+  </ItemGroup>
+
+</Project>

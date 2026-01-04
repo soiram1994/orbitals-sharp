@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/PhysicsIllustrations.App/PhysicsIllustrations.App.fsproj" />
+    <Project Path="src/PhysicsIllustrations.Core/PhysicsIllustrations.Core.fsproj" />
+    <Project Path="src/PhysicsIllustrations.Rendering/PhysicsIllustrations.Rendering.fsproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/PhysicsIllustrations.Core.Tests/PhysicsIllustrations.Core.Tests.fsproj" />
+  </Folder>
+</Solution>

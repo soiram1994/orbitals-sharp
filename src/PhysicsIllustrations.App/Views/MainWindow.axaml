@@ -1,0 +1,195 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:PhysicsIllustrations.App.ViewModels"
+        xmlns:controls="using:PhysicsIllustrations.App.Controls"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="1200" d:DesignHeight="800"
+        x:Class="PhysicsIllustrations.App.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="{Binding Title}"
+        Width="1200" Height="800">
+
+    <Design.DataContext>
+        <vm:MainWindowViewModel/>
+    </Design.DataContext>
+
+    <Grid ColumnDefinitions="300,*,250">
+        <!-- Left Panel - Controls -->
+        <Border Grid.Column="0" Background="#1E1E1E" Padding="15">
+            <ScrollViewer>
+                <StackPanel Spacing="15">
+                    <TextBlock Text="Orbital Controls" FontSize="18" FontWeight="Bold" Foreground="White"/>
+
+                    <!-- Preset Selection -->
+                    <StackPanel Spacing="5">
+                        <TextBlock Text="Preset Orbitals:" Foreground="LightGray"/>
+                        <ComboBox x:Name="PresetComboBox"
+                                  ItemsSource="{Binding OrbitalViewModel.PresetNames}"
+                                  SelectedItem="{Binding OrbitalViewModel.SelectedPreset_Value}"
+                                  HorizontalAlignment="Stretch"/>
+                        <Button Content="Apply Preset"
+                                Command="{Binding OrbitalViewModel.ApplyPresetCommand}"
+                                HorizontalAlignment="Stretch"/>
+                    </StackPanel>
+
+                    <Separator Background="#404040"/>
+
+                    <!-- Manual Quantum Number Selection -->
+                    <TextBlock Text="Custom Quantum Numbers:" Foreground="LightGray" FontWeight="SemiBold"/>
+
+                    <!-- Principal quantum number n -->
+                    <StackPanel Spacing="5">
+                        <TextBlock Text="{Binding OrbitalViewModel.N_Value, StringFormat='n = {0}'}" Foreground="White"/>
+                        <Slider x:Name="NSlider"
+                                Minimum="1" Maximum="5" TickFrequency="1"
+                                IsSnapToTickEnabled="True"
+                                Value="{Binding OrbitalViewModel.N_Value}"/>
+                    </StackPanel>
+
+                    <!-- Angular momentum quantum number l -->
+                    <StackPanel Spacing="5">
+                        <TextBlock Text="{Binding OrbitalViewModel.L_Value, StringFormat='l = {0}'}" Foreground="White"/>
+                        <Slider x:Name="LSlider"
+                                Minimum="0" Maximum="4" TickFrequency="1"
+                                IsSnapToTickEnabled="True"
+                                Value="{Binding OrbitalViewModel.L_Value}"/>
+                    </StackPanel>
+
+                    <!-- Magnetic quantum number m -->
+                    <StackPanel Spacing="5">
+                        <TextBlock Text="{Binding OrbitalViewModel.M_Value, StringFormat='m = {0}'}" Foreground="White"/>
+                        <Slider x:Name="MSlider"
+                                Minimum="-4" Maximum="4" TickFrequency="1"
+                                IsSnapToTickEnabled="True"
+                                Value="{Binding OrbitalViewModel.M_Value}"/>
+                    </StackPanel>
+
+                    <Separator Background="#404040"/>
+
+                    <!-- Animation Controls -->
+                    <TextBlock Text="Animation:" Foreground="LightGray" FontWeight="SemiBold"/>
+
+                    <Button x:Name="AnimationButton"
+                            Content="{Binding OrbitalViewModel.IsAnimating_Value, Converter={StaticResource AnimationButtonTextConverter}}"
+                            Command="{Binding OrbitalViewModel.ToggleAnimationCommand}"
+                            HorizontalAlignment="Stretch"/>
+
+                    <StackPanel Spacing="5">
+                        <TextBlock Text="{Binding OrbitalViewModel.RotationSpeed_Value, StringFormat='Speed: {0:F3}'}"
+                                   Foreground="White"/>
+                        <Slider Minimum="0.001" Maximum="0.1" TickFrequency="0.001"
+                                Value="{Binding OrbitalViewModel.RotationSpeed_Value}"/>
+                    </StackPanel>
+
+                    <Separator Background="#404040"/>
+
+                    <!-- Rendering Options -->
+                    <TextBlock Text="Rendering:" Foreground="LightGray" FontWeight="SemiBold"/>
+
+                    <StackPanel Spacing="5">
+                        <TextBlock Text="{Binding OrbitalViewModel.PointSize_Value, StringFormat='Point Size: {0:F1}'}"
+                                   Foreground="White"/>
+                        <Slider Minimum="0.5" Maximum="5.0" TickFrequency="0.1"
+                                Value="{Binding OrbitalViewModel.PointSize_Value}"/>
+                    </StackPanel>
+
+                    <CheckBox Content="Show Axes"
+                              IsChecked="{Binding OrbitalViewModel.ShowAxes_Value}"
+                              Foreground="White"/>
+
+                    <Separator Background="#404040"/>
+
+                    <TextBlock Text="Zoom:" Foreground="LightGray" FontWeight="SemiBold"/>
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="5">
+                        <Button Grid.Column="0" Content="Zoom In (+)"
+                                Command="{Binding OrbitalViewModel.ZoomInCommand}"
+                                HorizontalAlignment="Stretch"/>
+                        <Button Grid.Column="1" Content="Zoom Out (-)"
+                                Command="{Binding OrbitalViewModel.ZoomOutCommand}"
+                                HorizontalAlignment="Stretch"/>
+                    </Grid>
+
+                    <Button Content="Reset Camera"
+                            Command="{Binding OrbitalViewModel.ResetCameraCommand}"
+                            HorizontalAlignment="Stretch"/>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+
+        <!-- Center - Orbital Visualization -->
+        <Border Grid.Column="1" Background="#000000" BorderBrush="#404040" BorderThickness="1">
+            <Grid>
+                <controls:OrbitalCanvas x:Name="OrbitalCanvas"
+                                       HorizontalAlignment="Stretch"
+                                       VerticalAlignment="Stretch"
+                                       Focusable="True"/>
+
+                <!-- Orbital name overlay (won't block pointer events) -->
+                <TextBlock Text="{Binding OrbitalViewModel.OrbitalName}"
+                           FontSize="24" FontWeight="Bold"
+                           Foreground="White"
+                           HorizontalAlignment="Left" VerticalAlignment="Top"
+                           Margin="20" Opacity="0.7"
+                           IsHitTestVisible="False"/>
+            </Grid>
+        </Border>
+
+        <!-- Right Panel - Information -->
+        <Border Grid.Column="2" Background="#1E1E1E" Padding="15">
+            <StackPanel Spacing="15">
+                <TextBlock Text="Information" FontSize="18" FontWeight="Bold" Foreground="White"/>
+
+                <StackPanel Spacing="8">
+                    <TextBlock Text="Current Orbital:" Foreground="LightGray" FontSize="12"/>
+                    <TextBlock Text="{Binding OrbitalViewModel.OrbitalName}"
+                               FontSize="20" FontWeight="Bold" Foreground="CornflowerBlue"/>
+
+                    <TextBlock Text="Quantum Numbers:" Foreground="LightGray" FontSize="12" Margin="0,10,0,0"/>
+                    <StackPanel Spacing="4">
+                        <TextBlock Foreground="White">
+                            <Run Text="n = "/><Run Text="{Binding OrbitalViewModel.N_Value}" FontWeight="Bold"/>
+                        </TextBlock>
+                        <TextBlock Foreground="White">
+                            <Run Text="l = "/><Run Text="{Binding OrbitalViewModel.L_Value}" FontWeight="Bold"/>
+                        </TextBlock>
+                        <TextBlock Foreground="White">
+                            <Run Text="m = "/><Run Text="{Binding OrbitalViewModel.M_Value}" FontWeight="Bold"/>
+                        </TextBlock>
+                    </StackPanel>
+
+                    <Separator Background="#404040" Margin="0,15,0,0"/>
+
+                    <TextBlock Text="Description:" Foreground="LightGray" FontSize="12"/>
+                    <TextBlock TextWrapping="Wrap" Foreground="White" FontSize="11">
+                        Atomic orbitals show the probability distribution of finding an electron around an atom.
+                        The visualization displays a point cloud where density indicates higher probability.
+                    </TextBlock>
+
+                    <Separator Background="#404040" Margin="0,10,0,0"/>
+
+                    <TextBlock Text="Controls:" Foreground="LightGray" FontSize="12"/>
+                    <TextBlock TextWrapping="Wrap" Foreground="White" FontSize="10" LineHeight="16">
+                        • Select preset or adjust n, l, m
+                        <LineBreak/>
+                        • Toggle animation to rotate
+                        <LineBreak/>
+                        • Adjust rendering settings
+                        <LineBreak/>
+                        • Reset camera to default view
+                    </TextBlock>
+                </StackPanel>
+
+                <!-- Status bar at bottom -->
+                <Border Background="#2A2A2A" Padding="10" Margin="0,20,0,0" CornerRadius="4">
+                    <TextBlock Text="{Binding OrbitalViewModel.StatusText}"
+                               Foreground="LightGreen"
+                               FontSize="10"
+                               TextWrapping="Wrap"/>
+                </Border>
+            </StackPanel>
+        </Border>
+    </Grid>
+
+</Window>
